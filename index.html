@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Súper Papá: El Desafío Final</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <audio id="bgMusic" loop>
+        <source src="punkrocker.mp4" type="video/mp4">
+    </audio>
+    <audio id="applauseSound">
+        <source src="https://assets.mixkit.co/active_storage/sfx/200/200-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="intro-screen">
+        <div class="intro-content">
+            <div class="s-logo-3d">S</div>
+            <h1>PROTOCOLO KRYPTON: ACTIVADO</h1>
+            <p>Demuestra que tus reflejos siguen siendo de acero.</p>
+            <button class="main-btn" onclick="startGame()">INICIAR MISIÓN ⚡</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="hidden">
+        <div class="hud">
+            <div class="comic-badge">SINCRONIZACIÓN: <span id="percent">0</span>%</div>
+            <p id="game-tip">¡Atrapa el emblema antes de que escape!</p>
+        </div>
+        <div id="target" onclick="handleHit()">
+            <img src="logo_superman.png" alt="Logo Superman" class="superman-target-img">
+        </div>
+    </div>
+
+    <div id="riddle-screen" class="hidden">
+        <div class="terminal-box">
+            <h2>ACCESO RESTRINGIDO</h2>
+            <p class="riddle-text">"Vuela sin alas, tiene fuerza de acero y, aunque no lleva capa al trabajo, para sus
+                hijas es el primero. ¿Quién es?"</p>
+            <input type="text" id="riddle-input" placeholder="Introduce clave de identidad...">
+            <button onclick="checkRiddle()" class="main-btn">VERIFICAR HÉROE</button>
+            <p id="error-msg" class="hidden">⚠️ ERROR: Sujeto no identificado</p>
+        </div>
+    </div>
+
+    <div id="story-screen" class="hidden">
+        <div class="story-container">
+            <section class="page">
+                <div class="mini-s">S</div>
+                <h1>Capítulo 1: El Héroe de nuestras vidas</h1>
+                <p>Desde pequeñas nos has hecho muy felices a todos nosotros Gracias por siempre esforzarte por darnos
+                    lo mejor y darnos todo , eres nuestro ejemplo a seguir , De nunca rendirnos y siempre confiar en
+                    nosotras Eres el mejor papa </p>
+                <div class="photo-frame"><img src="foto1.jpg"></div>
+            </section>
+            <section class="page">
+                <h1>Capítulo 2: Tu Súper Fuerza</h1>
+                <p>Gracias por tu fuerza inquebrantable y por siempre estar ahí para nosotros Incluso estando lejos
+                    estuviste para nosotros.Nuestro mejor regalo es tenerte en nuestras vidas </p>
+                <div class="photo-frame"><img src="foto2.jpg"></div>
+            </section>
+            <section class="page">
+                <h1>Capítulo 3: El Equipo Torres</h1>
+                <p>Feliz día del padre, Te amamos mucho todos</p>
+                <div class="photo-frame"><img src="foto3.jpg"></div>
+                <p class="signature">Firmado con amor: Nani ,Sina , Liam , Eyli <br> <span>19 de Marzo, 2026</span></p>
+            </section>
+            <section class="page">
+                <h1>Capítulo 5: Aventuras a tu lado</h1>
+                <p>Gracias por cada viaje, cada risa y cada momento que hemos compartido. Eres el mejor compañero de
+                    vida que podríamos tener y quien hace que cada día sea una aventura diferente.</p>
+                <div class="photo-frame"><img src="foto4.jpeg"></div>
+                <p class="signature">Con todo nuestro cariño <br> <span>19 de Marzo, 2026</span></p>
+            </section>
+
+            <section class="page">
+                <h1>Capítulo 6: Un Corazón de Acero</h1>
+                <p>Nos has demostrado que no hace falta tener superpoderes para ser un héroe; basta con tener un corazón
+                    tan grande como el tuyo. Gracias por cuidarnos, protegernos y querernos de esta forma tan especial.
+                </p>
+                <div class="photo-frame"><img src="foto5.jpeg"></div>
+                <p class="signature">Tus hijos que te adoran <br> <span>19 de Marzo, 2026</span></p>
+            </section>
+
+            <section class="page">
+                <h1>Capítulo 7: Nuestro Ejemplo a Seguir</h1>
+                <p>Eres nuestra inspiración diaria para ser mejores personas. Gracias por enseñarnos que con esfuerzo y
+                    amor todo es posible. ¡Eres el mejor papá del mundo entero!</p>
+                <div class="photo-frame"><img src="foto6.jpeg"></div>
+                <p class="signature">Firmado con amor: Nani, Sina, Liam, Eyli <br> <span>19 de Marzo, 2026</span></p>
+            </section>
+
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

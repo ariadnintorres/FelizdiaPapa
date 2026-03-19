@@ -1,0 +1,176 @@
+/* --- VARIABLES GLOBALES (Estilo Krypton/Futurista) --- */
+:root {
+    --blue-dark: #000a1a;
+    --blue-space: #001f3f;
+    --red-super: #D52B1E;
+    --gold-super: #FFD700;
+    --cyan-neon: #00f3ff;
+    --white: #ffffff;
+}
+
+/* --- RESET Y BASE --- */
+* { box-sizing: border-box; }
+
+body, html { 
+    margin: 0; padding: 0; width: 100%; height: 100%; 
+    background: radial-gradient(circle at center, var(--blue-space) 0%, var(--blue-dark) 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--white); overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* --- FASE 0: INTRO 3D --- */
+#intro-screen {
+    position: fixed; inset: 0; z-index: 5000;
+    display: flex; justify-content: center; align-items: center;
+    background: radial-gradient(circle, #003973, #000); text-align: center;
+}
+
+.s-logo-3d {
+    font-size: 140px; color: var(--gold-super); font-family: serif; font-weight: bold;
+    -webkit-text-stroke: 2px var(--red-super);
+    animation: rotateY 4s infinite linear;
+    text-shadow: 0 0 40px var(--gold-super); margin-bottom: 20px;
+}
+
+@keyframes rotateY { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+
+/* --- FASE 1: JUEGO (EL LOGO REAL) --- */
+#game-screen { height: 100vh; position: relative; }
+
+.hud { position: absolute; top: 30px; width: 100%; text-align: center; z-index: 10; pointer-events: none; }
+
+.comic-badge { 
+    background: var(--white); color: var(--red-super); 
+    border: 5px solid var(--gold-super); padding: 15px 35px;
+    font-weight: 900; font-size: 1.6rem; text-transform: uppercase;
+    box-shadow: 10px 10px 0px var(--red-super);
+}
+
+/* CONTENEDOR DEL LOGO (EL OBJETIVO) */
+#target {
+    width: 140px; /* Tamaño del área de click */
+    height: auto;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 100;
+    transition: 0.1s ease-out;
+}
+
+/* LA IMAGEN LOGO_SUPERMAN.PNG */
+.superman-target-img {
+    width: 100%; height: auto; display: block;
+    /* Efecto de resplandor para que resalte */
+    filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.7));
+}
+
+/* Efecto de "golpe" cuando aciertas */
+.glitch-hit {
+    animation: shake 0.2s linear;
+    filter: brightness(1.5) drop-shadow(0 0 20px var(--gold-super)) !important;
+}
+
+@keyframes shake {
+    0% { transform: translate(-50%, -50%) scale(1.1) rotate(5deg); }
+    50% { transform: translate(-50%, -50%) scale(0.9) rotate(-5deg); }
+    100% { transform: translate(-50%, -50%) scale(1) rotate(0); }
+}
+
+/* --- FASE 2: ADIVINANZA (TERMINAL) --- */
+#riddle-screen { position: fixed; inset: 0; z-index: 4000; background: #000; display: flex; justify-content: center; align-items: center; }
+
+.terminal-box { 
+    border: 3px solid var(--red-super); padding: 50px; text-align: center; 
+    background: #050505; box-shadow: 0 0 50px rgba(213, 43, 30, 0.5); 
+    max-width: 500px; border-radius: 5px;
+}
+
+input { 
+    width: 90%; padding: 15px; margin: 25px 0; 
+    background: #111; border: 1px solid var(--cyan-neon); 
+    color: var(--white); text-align: center; font-size: 1.2rem;
+    box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+/* --- FASE 3: CUENTO (FOTOS GIGANTES) --- */
+#story-screen { position: fixed; inset: 0; z-index: 6000; background: linear-gradient(var(--blue-space), #000); overflow-y: auto; scroll-behavior: smooth; }
+
+.story-container { width: 100%; }
+
+.page { 
+    min-height: 110vh; display: flex; flex-direction: column; 
+    align-items: center; justify-content: center; padding: 60px 20px; text-align: center; 
+}
+
+.photo-frame { 
+    border: 15px solid var(--white); background: var(--white); padding: 15px;
+    width: 85%; max-width: 700px; /* FOTOS GIGANTES */
+    box-shadow: 0 30px 70px rgba(0,0,0,0.9);
+    transform: rotate(-2deg) translateY(0); 
+    margin: 50px 0; transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.photo-frame:hover { transform: rotate(0deg) scale(1.04); box-shadow: 0 40px 80px rgba(0,0,0,1); }
+
+.photo-frame img { width: 100%; height: auto; display: block; }
+
+.page h1 { font-size: 3.8rem; color: var(--gold-super); text-shadow: 4px 4px 0px var(--red-super); margin: 0; }
+
+.page p { font-size: 1.7rem; max-width: 850px; line-height: 1.6; color: #f0f0f0; font-weight: 300; }
+
+/* --- BOTONES COMUNES --- */
+.main-btn { 
+    background: var(--red-super); color: var(--white); border: 4px solid var(--gold-super); 
+    padding: 18px 45px; cursor: pointer; font-weight: 900; font-size: 1.3rem;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.main-btn:hover { background: var(--white); color: var(--red-super); transform: scale(1.05); }
+
+.signature { font-style: italic; color: var(--gold-super); font-size: 1.8rem; margin-top: 50px; }
+.signature span { font-size: 1.1rem; color: #888; display: block; margin-top: 10px; }
+
+.mini-s { 
+    width: 60px; height: 60px; background: var(--red-super); 
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; justify-content: center; align-items: center;
+    color: var(--gold-super); font-weight: bold; font-size: 35px; margin-bottom: 25px;
+}
+
+/* --- NUEVOS ESTILOS: ONOMATOPEYAS DE CÓMIC --- */
+
+.comic-text {
+    position: absolute;
+    font-size: 5rem; /* Tamaño muy grande */
+    font-weight: 900;
+    font-family: 'Arial Black', Gadget, sans-serif;
+    color: var(--gold-super);
+    -webkit-text-stroke: 4px black; /* Borde negro grueso */
+    text-shadow: 6px 6px 0 var(--red-super); /* Sombra roja de cómic */
+    text-transform: uppercase;
+    pointer-events: none; /* No interfiere con los clics */
+    z-index: 1000; /* Siempre por encima */
+    opacity: 0;
+    
+    /* Animación: aparece, sube y desaparece */
+    animation: comicPop 0.7s ease-out forwards;
+}
+
+@keyframes comicPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-30deg) translateY(50px);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.3) rotate(10deg) translateY(-20px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1) rotate(-10deg) translateY(-80px);
+    }
+}
